@@ -1,0 +1,144 @@
+<form
+  [formGroup]="formCadastro"
+  (ngSubmit)="onSubmit()"
+  class="container"
+>
+  <div class="title">CADASTRO</div>
+  <mat-stepper [linear]="!isLinear" #stepper>
+    <mat-step>
+      <ng-template matStepLabel>Informações Pessoas</ng-template>
+      <mat-form-field>
+        <mat-label>Nome</mat-label>
+        <input matInput formControlName="nome" required />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Sobrenome</mat-label>
+        <input matInput formControlName="sobrenome" required />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Data de Nascimento</mat-label>
+        <input matInput formControlName="nasci" mask="00/00/0000" required />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Sexo</mat-label>
+        <mat-select matInput formControlName="sexo" #sexo required>
+          <mat-option value="F"> Feminino </mat-option>
+          <mat-option value="M"> Maculino </mat-option>
+          <mat-option value="O"> Outros</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field *ngIf="sexo.value == 'O'">
+        <mat-label>Digite seu sexo</mat-label>
+        <input matInput formControlName="sexoOutro" />
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>CPF</mat-label>
+        <input matInput formControlName="cpf" mask="000.000.000-00" required />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>E-mail</mat-label>
+        <input matInput formControlName="email" required />
+      </mat-form-field>
+      <div class="senha">
+        <mat-form-field>
+          <mat-label>Senha</mat-label>
+          <input matInput formControlName="senha" required />
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>Confrimar Senha</mat-label>
+          <input
+            class="senha"
+            matInput
+            formControlName="confirmacao"
+            required
+          />
+        </mat-form-field>
+      </div>
+
+      <div class="fim">
+        <button class="btn" matStepperNext>Next</button>
+      </div>
+      <div class="btn1">
+        <button type="button" class="saida" (click)="voltinha()">
+          <mat-icon>logout</mat-icon>
+        </button>
+      </div>
+    </mat-step>
+    <mat-step>
+      <ng-template matStepLabel>Informações da Empresa</ng-template>
+      <mat-form-field>
+        <mat-label>Nome da Empresa</mat-label>
+        <input matInput formControlName="nome_empresa" required />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>CNPJ</mat-label>
+        <input matInput formControlName="cnpj" required />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>CEP</mat-label>
+        <input
+          matInput
+          formControlName="cep"
+          placeholder="00000-000"
+          required
+        />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Endereço</mat-label>
+        <input matInput formControlName="endereco" required />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Bairro</mat-label>
+        <input matInput formControlName="bairro" required />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Numero</mat-label>
+        <input matInput formControlName="numero" placeholder="0000" required />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Complemento</mat-label>
+        <input
+          matInput
+          formControlName="complemento"
+          placeholder="Ex.Casa, Ap.112 Bloco B"
+          required
+        />
+      </mat-form-field>
+      <div class="fim">
+        <button class="btn" matStepperPrevious>Back</button>
+        <button type="button" class="saida" (click)="voltinha()">
+          <mat-icon>logout</mat-icon>
+        </button>
+      </div>
+      <div class="btn1">
+        <button type="submit" class="btn">Enviar</button>
+      </div>
+    </mat-step>
+  </mat-stepper>
+</form>
+<!--<div class="card-header"></div>
+  <div class="body">
+    <button type="button" class="saida" (click)="voltinha()">
+      <mat-icon>logout</mat-icon>
+    </button>
+    <img src="../../../assets/img/Logo-Verde.png" />
+    <div class="title">CADASTRE-SE</div>
+
+    <div class="inputs">
+      <input matInput class="input-msm" placeholder="nome da empresa" />
+      <input matInput class="input-msm" placeholder="E-mail empresarial" />
+      <input matInput class="input-msm" placeholder="CNPJ" />
+    </div>
+
+    <div class="senha">
+      <input matInput class="input-senha" placeholder="senha" />
+      <input matInput class="input-senha" placeholder="Confirme sua senha" />
+    </div>
+    <div class="teste">
+      <button class="btn-entrar">
+        <mat-icon>login</mat-icon>
+      </button>
+    </div>
+  </div>!-->

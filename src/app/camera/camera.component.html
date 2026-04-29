@@ -1,0 +1,9 @@
+<div class="camera-container">
+  <video hidden #webcamVideo autoplay playsinline class="webcam"></video>
+  <canvas #objectDetectionCanvas class="canvas"></canvas>
+  <div class="static-box" [ngClass]="{ 'car-touch': isCarDetected }"></div>
+
+  <div class="collum">
+    <div class="estacionamento" [ngClass]="{ 'estacionamento-ocupado': isParkingOccupied }"></div>
+  </div>
+</div>
